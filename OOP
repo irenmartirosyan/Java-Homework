@@ -1,0 +1,233 @@
+
+package system_desing;
+
+/**
+ * Create a class Book with fields: title, author, price.
+ * Make fields private.
+ * Add a constructor, getters, and setters.
+ */
+class Book {
+
+    private String title;
+    private String author;
+    private double price;
+
+    public Book(String title, String author, double price) {
+        this.title = title;
+        this.author = author;
+        this.price = price;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+}
+
+
+/**
+ * Create a class Library with:
+ * A protected field libraryName.
+ * A private book array.
+ * A public method addBook().
+ * A default method showBooks().
+ */
+class Library {
+
+    protected String libraryName;
+    private Book[] books;
+    private int count;
+
+    public Library(String libraryName) {
+        this.libraryName = libraryName;
+        books = new Book[10];
+        count = 0;
+    }
+
+    public void addBook(Book book) {
+        books[count] = book;
+        count++;
+    }
+
+    void showBooks() {
+        System.out.println("\n" + libraryName);
+
+        for (int i = 0; i < count; i++) {
+            System.out.println(books[i].getTitle());
+            System.out.println(books[i].getAuthor());
+            System.out.println(books[i].getPrice());
+        }
+    }
+}
+
+
+/**
+ * Create class Student with:
+ * private name
+ * private id
+ * public method enroll(Course course)
+ */
+class Student {
+
+    private String name;
+    private int id;
+
+    public Student(String name, int id) {
+        this.name = name;
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void enroll(Course course) {
+        course.addStudent(this);
+    }
+}
+
+
+/**
+ * Create class Course with:
+ * private courseName
+ * private capacity.
+ *
+ * In one course students cannot have the same id.
+ */
+class Course {
+
+    private String courseName;
+    private int capacity;
+    private Student[] students;
+    private int count;
+
+    public Course(String courseName, int capacity) {
+        this.courseName = courseName;
+        this.capacity = capacity;
+        students = new Student[capacity];
+        count = 0;
+    }
+
+    void addStudent(Student student) {
+
+        for (int i = 0; i < count; i++) {
+            if (students[i].getId() == student.getId()) {
+                System.out.println("Student with this ID already exists!");
+                return;
+            }
+        }
+
+        if (count < capacity) {
+            students[count] = student;
+            count++;
+        }
+    }
+}
+
+
+/**
+ * Create a class Employee with:
+ * Multiple constructors: one with name and salary,
+ * one with only name.
+ * Use this() to chain constructors.
+ */
+class Employee {
+
+    private String name;
+    private double salary;
+
+    public Employee(String name, double salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+
+    public Employee(String name) {
+        this(name, 0);
+    }
+
+    public void printInfo() {
+        System.out.println("Name: " + name);
+        System.out.println("Salary: " + salary);
+    }
+}
+
+
+public class OOP {
+
+    public static void main(String[] args) {
+
+        // 1. Book and Library
+
+        Book book1 = new Book("Clean Code", "Robert C. Martin", 35.5);
+        Book book2 = new Book("Atomic Habits", "James Clear", 20.0);
+        Book book3 = new Book("Harry Potter", "J.K. Rowling", 25.5);
+        Book book4 = new Book("Rich Dad Poor Dad", "Robert Kiyosaki", 18.0);
+        Book book5 = new Book("The Alchemist", "Paulo Coelho", 15.0);
+
+        Library library1 = new Library("Central Library");
+        Library library2 = new Library("University Library");
+
+        library1.addBook(book1);
+        library1.addBook(book2);
+        library1.addBook(book3);
+
+        library2.addBook(book2);
+        library2.addBook(book4);
+        library2.addBook(book5);
+
+        library1.showBooks();
+        library2.showBooks();
+
+
+        // 2. Student and Course
+
+        Student student1 = new Student("Anna", 101);
+        Student student2 = new Student("David", 102);
+        Student student3 = new Student("Maria", 103);
+        Student student4 = new Student("John", 104);
+        Student student5 = new Student("Lily", 105);
+        Student student6 = new Student("James", 101);
+
+        Course course1 = new Course("Java Programming", 5);
+        Course course2 = new Course("Object Oriented Programming", 5);
+
+        student1.enroll(course1);
+        student2.enroll(course1);
+        student6.enroll(course1);
+
+        student3.enroll(course2);
+        student4.enroll(course2);
+        student5.enroll(course2);
+        student6.enroll(course2);
+
+
+        // 3. Employee
+
+        Employee employee1 = new Employee("Aram", 150000);
+        Employee employee2 = new Employee("Ani");
+        Employee employee3 = new Employee("Karen", 200000);
+
+        employee1.printInfo();
+        employee2.printInfo();
+        employee3.printInfo();
+    }
+}
