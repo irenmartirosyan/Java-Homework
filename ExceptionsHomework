@@ -1,0 +1,270 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class ExceptionsHomework {
+
+    /**
+     * Write a program that reads an integer from the user and prints its reciprocal. If the user enters 0, the program should throw an exception and print an error message.
+     */
+    public static void task1(Scanner scanner) {
+        try {
+            int number = scanner.nextInt();
+
+            if (number == 0) {
+                throw new ArithmeticException();
+            }
+
+            System.out.println(1.0 / number);
+
+        } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero.");
+        }
+    }
+
+    /**
+     * Write a program that accepts an array of integers from the user and calculates the sum of its elements. If the user enters a non-integer value, the program should throw an exception and print an error message.
+     */
+    public static void task2(Scanner scanner) {
+        try {
+            int size = scanner.nextInt();
+            int[] numbers = new int[size];
+            int sum = 0;
+
+            for (int i = 0; i < size; i++) {
+                numbers[i] = scanner.nextInt();
+                sum += numbers[i];
+            }
+
+            System.out.println("Sum: " + sum);
+
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input. Enter integers only.");
+        }
+    }
+
+    /**
+     * Write a program that reads two numbers from the user and divides them. If the user enters 0 as the second number, the program should throw an exception and print an error message.
+     */
+    public static void task3(Scanner scanner) {
+        try {
+            double number1 = scanner.nextDouble();
+            double number2 = scanner.nextDouble();
+
+            if (number2 == 0) {
+                throw new ArithmeticException();
+            }
+
+            System.out.println(number1 / number2);
+
+        } catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero.");
+        }
+    }
+
+    /**
+     * Write a program that reads a file name from the user and prints its contents to the console. If the file does not exist or cannot be opened, the program should throw an exception and print an error message.
+     */
+    public static void task4(Scanner scanner) {
+        String fileName = scanner.next();
+
+        try (Scanner file = new Scanner(new File(fileName))) {
+            while (file.hasNextLine()) {
+                System.out.println(file.nextLine());
+            }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found.");
+        }
+    }
+
+    /**
+     * Write a program that reads an integer number and  calculates and prints its square root. If the number is  invalid or negative, print "Invalid number". In all  cases finally print "Good bye". Use try-catch-finally.
+     */
+    public static void task5(Scanner scanner) {
+        try {
+            int number = scanner.nextInt();
+
+            if (number < 0) {
+                throw new IllegalArgumentException();
+            }
+
+            System.out.println(Math.sqrt(number));
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid number");
+
+        } finally {
+            System.out.println("Good bye");
+        }
+    }
+
+    static class FirstException extends Exception {
+    }
+
+    static class SecondException extends Exception {
+    }
+
+    static class ThirdException extends Exception {
+    }
+
+    /**
+     * Create three new types of exceptions. Write a method that throws all three. In main( ), call the method but only use a single catch clause that will catch all three types of exceptions.
+     */
+    private static void throwExceptions(int choice)
+            throws FirstException, SecondException, ThirdException {
+
+        if (choice == 1) {
+            throw new FirstException();
+        } else if (choice == 2) {
+            throw new SecondException();
+        } else if (choice == 3) {
+            throw new ThirdException();
+        }
+    }
+
+    public static void task6(Scanner scanner) {
+        try {
+            int choice = scanner.nextInt();
+            throwExceptions(choice);
+
+        } catch (FirstException | SecondException | ThirdException e) {
+            System.out.println("Exception caught.");
+        }
+    }
+
+    /**
+     * Write a program that prompts the user to enter their age. If the user enters an age that is negative or greater than 120, the program should throw an exception and print an error message.
+     */
+    public static void task7(Scanner scanner) {
+        try {
+            int age = scanner.nextInt();
+
+            if (age < 0 || age > 120) {
+                throw new IllegalArgumentException();
+            }
+
+            System.out.println(age);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid age.");
+        }
+    }
+
+    /**
+     * Write a program that reads a string from the user and checks if it is a valid email address. If the string is not a valid email address, the program should throw an exception and print an error message.
+     */
+    public static void task8(Scanner scanner) {
+        try {
+            String email = scanner.next();
+
+            if (!email.contains("@")
+                    || !email.substring(email.indexOf("@")).contains(".")) {
+                throw new IllegalArgumentException();
+            }
+
+            System.out.println("Valid email.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Invalid email.");
+        }
+    }
+
+    /**
+     * Write a program that reads two integers from the user and calculates their quotient. If the second integer is 0 or negative, the program should throw an exception and print an error message.
+     */
+    public static void task9(Scanner scanner) {
+        try {
+            int number1 = scanner.nextInt();
+            int number2 = scanner.nextInt();
+
+            if (number2 <= 0) {
+                throw new ArithmeticException();
+            }
+
+            System.out.println(number1 / number2);
+
+        } catch (ArithmeticException e) {
+            System.out.println("Invalid second number.");
+        }
+    }
+
+    /**
+     * *Write a program that reads a file name from the user and counts the number of words in the file. If the file does not exist or cannot be opened, the program should throw an exception and print an error message.
+     */
+    public static void task10(Scanner scanner) {
+        String fileName = scanner.next();
+        int count = 0;
+
+        try (Scanner file = new Scanner(new File(fileName))) {
+            while (file.hasNext()) {
+                file.next();
+                count++;
+            }
+
+            System.out.println("Word count: " + count);
+
+        } catch (FileNotFoundException e) {
+            System.out.println("File not found.");
+        }
+    }
+
+    /**
+     * *Write a program that reads an input string from the user and performs a series of operations on it, such as converting it to uppercase, reversing it, and counting the number of vowels. However, if the input string is empty or null, or if any of the operations fail due to invalid input, your program should handle these cases and throw appropriate exceptions with clear error messages.
+     */
+    public static void task11(Scanner scanner) {
+        scanner.nextLine();
+        String text = scanner.nextLine();
+
+        try {
+            if (text == null) {
+                throw new NullPointerException();
+            }
+
+            if (text.isEmpty()) {
+                throw new IllegalArgumentException();
+            }
+
+            System.out.println(text.toUpperCase());
+            System.out.println(new StringBuilder(text).reverse());
+
+            int count = 0;
+
+            for (int i = 0; i < text.length(); i++) {
+                char c = Character.toLowerCase(text.charAt(i));
+
+                if (c == 'a' || c == 'e' || c == 'i'
+                        || c == 'o' || c == 'u') {
+                    count++;
+                }
+            }
+
+            System.out.println("Vowels: " + count);
+
+        } catch (NullPointerException e) {
+            System.out.println("String cannot be null.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("String cannot be empty.");
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        task1(scanner);
+        task2(scanner);
+        task3(scanner);
+        task4(scanner);
+        task5(scanner);
+        task6(scanner);
+        task7(scanner);
+        task8(scanner);
+        task9(scanner);
+        task10(scanner);
+        task11(scanner);
+
+        scanner.close();
+    }
+}
